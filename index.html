@@ -945,6 +945,7 @@ let pollTimer      = null;
 // 新增：参赛球员与分队数量
 let selectedPlayerIds = new Set();   // 参与本次分队的球员 id
 let teamCount         = 3;           // 本次分队数量（2~5）
+let knownPlayerIds    = new Set();   // 已知球员id集合，用于检测新增球员
 const TEAM_NAMES  = ['A队','B队','C队','D队','E队'];
 const TEAM_EMOJIS = ['🔴','🟢','🟣','🔵','🟡'];
 
@@ -1412,11 +1413,26 @@ function calcScore(p) {
 function renderPlayers() {
   const list = document.getElementById('player-list');
   document.getElementById('player-count').textContent = players.length;
-  // 新球员自动加入参赛名单
-  players.forEach(p => { if (!selectedPlayerIds.has(p.id)) selectedPlayerIds.add(p.id); });
-  // 移除已不存在的球员
-  const existIds = new Set(players.map(p => p.id));
-  selectedPlayerIds.forEach(id => { if (!existIds.has(id)) selectedPlayerIds.delete(id); });
+  
+  // 智能同步参赛名单：
+  // 1. 新增的球员自动加入参赛名单
+  const currentPlayerIds = new Set(players.map(p => p.id));
+  players.forEach(p => {
+    if (!knownPlayerIds.has(p.id)) {
+      // 这是新球员，自动加入参赛名单
+      selectedPlayerIds.add(p.id);
+      knownPlayerIds.add(p.id);
+    }
+  });
+  
+  // 2. 已删除的球员从参赛名单中移除
+  selectedPlayerIds.forEach(id => {
+    if (!currentPlayerIds.has(id)) {
+      selectedPlayerIds.delete(id);
+      knownPlayerIds.delete(id);
+    }
+  });
+  
   if (players.length === 0) {
     list.innerHTML = '<div class="empty-state"><div class="emoji">🏀</div><p>还没有球员，添加球员或加载示例数据开始吧！</p></div>';
     return;
