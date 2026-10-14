@@ -489,6 +489,99 @@
     .team-card:nth-child(4) .stat-bar-fill { background: #63b3ed; }
     .team-card:nth-child(5) .stat-bar-fill { background: #fcd34d; }
 
+    /* ══════════════════ 路人王赛程 ══════════════════ */
+    .tournament-setup { margin-bottom: 14px; }
+    .tournament-player-select {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
+    }
+    .t-player-card {
+      display: flex; align-items: center; gap: 7px;
+      padding: 7px 11px; border-radius: 10px; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.04); transition: all 0.18s;
+      user-select: none;
+    }
+    .t-player-card:hover { border-color: rgba(247,183,51,0.4); }
+    .t-player-card.selected { border-color: #f7b733; background: rgba(247,183,51,0.12); }
+    .t-player-card .tpc-name { font-size: 0.82rem; font-weight: 700; color: #e0e0e0; }
+    .t-player-card .tpc-check {
+      width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+      border: 1.5px solid rgba(255,255,255,0.25); background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; color: #f7b733; transition: all 0.15s; pointer-events: none;
+    }
+    .t-player-card.selected .tpc-check { background: #f7b733; border-color: #f7b733; color: #1a1a2e; }
+
+    .custom-player-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .custom-player-row input {
+      flex: 1; padding: 8px 12px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.07);
+      color: #fff; font-size: 0.88rem; outline: none;
+    }
+    .custom-player-row input:focus { border-color: #f7b733; }
+
+    .bracket-container { overflow-x: auto; padding-bottom: 8px; }
+    .bracket {
+      display: flex; gap: 16px; align-items: flex-start;
+      min-width: max-content; padding: 4px 2px;
+    }
+    .bracket-round { display: flex; flex-direction: column; gap: 0; min-width: 170px; }
+    .bracket-round-title {
+      font-size: 0.75rem; font-weight: 700; color: #f7b733;
+      text-align: center; margin-bottom: 10px; letter-spacing: 1px;
+    }
+    .bracket-matches { display: flex; flex-direction: column; }
+    .bracket-match-wrapper {
+      display: flex; flex-direction: column; justify-content: center;
+      flex: 1;
+    }
+    .bracket-match {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 10px 12px; margin: 4px 0;
+      transition: border-color 0.2s;
+    }
+    .bracket-match.finished { border-color: rgba(247,183,51,0.3); }
+    .bracket-match.champion { border-color: #f7b733; background: rgba(247,183,51,0.1); box-shadow: 0 0 18px rgba(247,183,51,0.18); }
+    .bracket-match-label { font-size: 0.66rem; color: #666; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.5px; }
+    .match-player {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 7px; border-radius: 7px; margin-bottom: 4px;
+      font-size: 0.82rem; font-weight: 600; transition: all 0.18s;
+      border: 1px solid transparent;
+    }
+    .match-player:last-child { margin-bottom: 0; }
+    .match-player.tbd { color: #555; font-style: italic; font-weight: 400; }
+    .match-player.winner-highlight { background: rgba(247,183,51,0.18); color: #f7b733; border-color: rgba(247,183,51,0.3); }
+    .match-player.loser { opacity: 0.38; text-decoration: line-through; }
+    .match-player .mp-name { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 90px; }
+    .match-player .mp-bye { font-size: 0.68rem; color: #555; }
+    .win-btn {
+      font-size: 0.65rem; padding: 2px 7px; border-radius: 6px; border: none;
+      cursor: pointer; font-weight: 700; flex-shrink: 0; margin-left: 6px;
+      background: rgba(247,183,51,0.18); color: #f7b733;
+      transition: all 0.15s;
+    }
+    .win-btn:hover { background: rgba(247,183,51,0.4); }
+
+    .tournament-status-bar {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      margin-bottom: 14px; padding: 10px 14px;
+      background: rgba(255,255,255,0.04); border-radius: 10px;
+      font-size: 0.82rem;
+    }
+    .t-stat { color: #888; }
+    .t-stat strong { color: #f7b733; }
+
+    .champion-banner {
+      text-align: center; padding: 22px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(247,183,51,0.15), rgba(252,74,26,0.1));
+      border: 2px solid rgba(247,183,51,0.4);
+      margin-bottom: 18px;
+    }
+    .champion-banner .ch-emoji { font-size: 2.8rem; margin-bottom: 6px; }
+    .champion-banner .ch-title { font-size: 0.88rem; color: #aaa; margin-bottom: 4px; }
+    .champion-banner .ch-name { font-size: 2rem; font-weight: 800; color: #f7b733; }
+
     /* ══════════════════ Responsive ══════════════════ */
     @media (max-width: 480px) {
       header h1 { font-size: 1.45rem; }
@@ -538,6 +631,7 @@
     <button class="tab-btn active" onclick="switchTab('players')">👥 球员管理</button>
     <button class="tab-btn" onclick="switchTab('split')">⚡ 开始分队</button>
     <button class="tab-btn" onclick="switchTab('result')">🏆 分队结果</button>
+    <button class="tab-btn" onclick="switchTab('tournament')">👑 路人王</button>
     <button class="tab-btn" onclick="switchTab('settings')">⚙️ 数据库配置</button>
   </div>
 
@@ -719,6 +813,78 @@
         <div class="balance-info" id="balance-info"></div>
       </div>
     </div>
+  </div>
+
+  <!-- ══════════ TOURNAMENT TAB ══════════ -->
+  <div id="tab-tournament" class="tab-panel">
+
+    <!-- 冠军横幅（比赛结束后显示） -->
+    <div id="champion-banner" class="champion-banner" style="display:none">
+      <div class="ch-emoji">🏆</div>
+      <div class="ch-title">路人王冠军</div>
+      <div class="ch-name" id="champion-name">—</div>
+    </div>
+
+    <!-- 操作区 -->
+    <div class="card" id="tournament-setup-card">
+      <h2>👑 路人王 · 1v1 单淘汰赛</h2>
+
+      <!-- 自定义添加选手 -->
+      <div style="margin-bottom:10px">
+        <p style="font-size:0.78rem;color:#888;margin-bottom:8px">📝 手动输入选手名字（不使用球员库时）</p>
+        <div class="custom-player-row">
+          <input type="text" id="t-custom-input" placeholder="输入选手姓名，回车添加" maxlength="10"
+            onkeydown="if(event.key==='Enter')addTournamentCustomPlayer()" />
+          <button class="btn btn-secondary" style="padding:8px 14px;font-size:0.82rem" onclick="addTournamentCustomPlayer()">添加</button>
+        </div>
+        <div id="t-custom-list" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px"></div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- 从球员库选择 -->
+      <p style="font-size:0.78rem;color:#888;margin-bottom:8px;margin-top:12px">🏀 或从球员库选择参赛选手</p>
+      <div class="tournament-player-select" id="t-player-select"></div>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;margin-bottom:14px">
+        <span id="t-selected-count" style="font-size:0.8rem;color:#888">已选 0 人</span>
+        <button class="btn btn-secondary" style="padding:5px 12px;font-size:0.78rem" onclick="tSelectAll()">全选球员库</button>
+        <button class="btn btn-secondary" style="padding:5px 12px;font-size:0.78rem" onclick="tClearAll()">清空</button>
+      </div>
+
+      <div class="info-tip">
+        ⚡ 支持 2~16 人参赛，不足2的幂次自动补轮空（Bye），随机抽签生成对阵表。
+      </div>
+
+      <button class="btn btn-primary" onclick="startTournament()"
+        style="width:100%;padding:13px;font-size:0.98rem;letter-spacing:1px;margin-top:4px">
+        🎲 随机抽签，开始比赛！
+      </button>
+    </div>
+
+    <!-- 赛程区 -->
+    <div id="tournament-bracket-area" style="display:none">
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <h2 style="margin:0">🏆 路人王赛程</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-secondary" onclick="reshuffleTournament()">🔀 重新抽签</button>
+            <button class="btn btn-danger" style="padding:9px 14px;font-size:0.82rem" onclick="resetTournament()">重置</button>
+          </div>
+        </div>
+
+        <div class="tournament-status-bar" id="t-status-bar">
+          <span class="t-stat">选手: <strong id="t-stat-players">0</strong> 人</span>
+          <span class="t-stat">轮次: <strong id="t-stat-rounds">0</strong> 轮</span>
+          <span class="t-stat">进度: <strong id="t-stat-progress">0/0</strong> 场</span>
+        </div>
+
+        <div class="bracket-container">
+          <div class="bracket" id="tournament-bracket"></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- ══════════ SETTINGS TAB ══════════ -->
@@ -996,7 +1162,7 @@ async function initApp() {
 //  Tab 切换（必须挂在 window 上供 HTML onclick 调用）
 // ════════════════════════════════════════════════════════════
 window.switchTab = function(name) {
-  const tabNames = ['players', 'split', 'result', 'settings'];
+  const tabNames = ['players', 'split', 'result', 'tournament', 'settings'];
   document.querySelectorAll('.tab-btn').forEach((b, i) => {
     b.classList.toggle('active', tabNames[i] === name);
   });
@@ -1006,6 +1172,9 @@ window.switchTab = function(name) {
   if (name === 'split') {
     renderParticipantPanel();
     if (currentMode === 'captain-random' || currentMode === 'captain') refreshCaptainSelects();
+  }
+  if (name === 'tournament') {
+    renderTournamentPlayerSelect();
   }
 };
 
@@ -1721,7 +1890,346 @@ function splitCaptain(active, n) {
 }
 
 // ════════════════════════════════════════════════════════════
-//  渲染分队结果
+//  路人王 · 单淘汰 + 循环赛 混合赛制
+// ════════════════════════════════════════════════════════════
+let tSelectedIds   = new Set();
+let tCustomPlayers = [];
+let tBracket       = null;
+
+function tGetAllEntrants() {
+  const fromLib = players.filter(p => tSelectedIds.has(p.id)).map(p => ({ id: p.id, name: p.name }));
+  const custom  = tCustomPlayers.map(n => ({ id: 'c_' + n, name: n }));
+  const seen = new Set();
+  return [...fromLib, ...custom].filter(e => { if (seen.has(e.id)) return false; seen.add(e.id); return true; });
+}
+
+// 生成赛程：单淘汰轮次直到剩余人数为奇数，再切换循环赛
+function generateTournament(entrants) {
+  const shuffled = [...entrants].sort(() => Math.random() - 0.5);
+  const N = shuffled.length;
+
+  // 第一轮：奇数人时最后一人轮空（自动晋级）
+  const round1 = [];
+  for (let i = 0; i + 1 < N; i += 2) {
+    round1.push({ p1: shuffled[i], p2: shuffled[i + 1], winner: null });
+  }
+  if (N % 2 !== 0) {
+    round1.push({ p1: shuffled[N - 1], p2: null, winner: shuffled[N - 1] });
+  }
+
+  const elimRounds = [round1];
+  let prevWinners = round1.length; // 上一轮的胜者数
+
+  // 只要胜者数为偶数且 > 1，继续单淘汰
+  while (prevWinners % 2 === 0 && prevWinners > 1) {
+    const nextCount = prevWinners / 2;
+    const nextRound = Array.from({ length: nextCount }, () => ({ p1: null, p2: null, winner: null }));
+    elimRounds.push(nextRound);
+    prevWinners = nextCount;
+  }
+
+  // prevWinners === 1：纯单淘汰结束，最后一轮只有1场（决赛）
+  // prevWinners 为奇数 > 1：最后淘汰轮结束后进行循环赛
+  const needsRR = prevWinners % 2 !== 0 && prevWinners > 1;
+
+  // 传播轮空胜者（仅第一轮）
+  propagateElim(elimRounds);
+
+  return { entrants, elimRounds, needsRR, rrPlayers: [], rrMatches: [], phase: 'elim' };
+}
+
+// 传播当前已知胜者到下一轮槽位（不自动设置胜者）
+function propagateElim(elimRounds) {
+  for (let ri = 0; ri < elimRounds.length - 1; ri++) {
+    const cur  = elimRounds[ri];
+    const next = elimRounds[ri + 1];
+    for (let mi = 0; mi < cur.length; mi++) {
+      const w = cur[mi].winner;
+      if (!w) continue;
+      const ni   = Math.floor(mi / 2);
+      const slot = mi % 2 === 0 ? 'p1' : 'p2';
+      if (next[ni]) next[ni][slot] = w;
+    }
+  }
+}
+
+// 检查淘汰赛最后一轮是否全部完成，若需要则激活循环赛
+function checkActivateRR() {
+  const { elimRounds, needsRR, phase } = tBracket;
+  if (phase !== 'elim' || !needsRR) return;
+  const lastElimRound = elimRounds[elimRounds.length - 1];
+  if (lastElimRound.every(m => m.winner)) {
+    const rrPlayers = lastElimRound.map(m => m.winner);
+    const rrMatches = [];
+    for (let i = 0; i < rrPlayers.length; i++) {
+      for (let j = i + 1; j < rrPlayers.length; j++) {
+        rrMatches.push({ p1: rrPlayers[i], p2: rrPlayers[j], winner: null });
+      }
+    }
+    tBracket.rrPlayers = rrPlayers;
+    tBracket.rrMatches = rrMatches;
+    tBracket.phase = 'roundrobin';
+    showToast('🏟️ 淘汰赛结束，进入循环赛阶段！');
+  }
+}
+
+// 纯单淘汰结束，找冠军
+function checkPureElimChampion() {
+  const { elimRounds, needsRR, phase } = tBracket;
+  if (phase !== 'elim' || needsRR) return;
+  const lastRound = elimRounds[elimRounds.length - 1];
+  if (lastRound.length === 1 && lastRound[0].winner) {
+    tBracket.phase = 'done';
+    const champ = lastRound[0].winner;
+    document.getElementById('champion-name').textContent = champ.name;
+    document.getElementById('champion-banner').style.display = 'block';
+    showToast('🏆 ' + champ.name + ' 荣获路人王！');
+  }
+}
+
+// 计算循环赛积分榜
+function calcRRStandings() {
+  const { rrPlayers, rrMatches } = tBracket;
+  const stats = {};
+  rrPlayers.forEach(p => { stats[p.id] = { player: p, wins: 0, losses: 0, played: 0 }; });
+  rrMatches.forEach(m => {
+    if (!m.winner) return;
+    const loser = m.winner.id === m.p1.id ? m.p2 : m.p1;
+    stats[m.winner.id].wins++;
+    stats[m.winner.id].played++;
+    stats[loser.id].losses++;
+    stats[loser.id].played++;
+  });
+  return Object.values(stats).sort((a, b) => b.wins - a.wins || a.losses - b.losses);
+}
+
+function renderTournamentPlayerSelect() {
+  const el = document.getElementById('t-player-select');
+  if (!el) return;
+  if (players.length === 0) {
+    el.innerHTML = '<span style="font-size:0.8rem;color:#555">暂无球员，可在上方手动输入</span>';
+  } else {
+    el.innerHTML = players.map(p => {
+      const sel = tSelectedIds.has(p.id);
+      return '<div class="t-player-card' + (sel ? ' selected' : '') + '" onclick="tTogglePlayer(\'' + p.id + '\')">' +
+        '<div class="tpc-check">' + (sel ? '✓' : '') + '</div>' +
+        '<div class="tpc-name">' + p.name + '</div>' +
+        '</div>';
+    }).join('');
+  }
+  document.getElementById('t-selected-count').textContent = '已选 ' + (tSelectedIds.size + tCustomPlayers.length) + ' 人';
+  renderTCustomList();
+}
+
+function renderTCustomList() {
+  const el = document.getElementById('t-custom-list');
+  if (!el) return;
+  if (!tCustomPlayers.length) { el.innerHTML = ''; return; }
+  el.innerHTML = tCustomPlayers.map((n, i) =>
+    '<div style="display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;background:rgba(247,183,51,0.1);border:1px solid rgba(247,183,51,0.25)">' +
+    '<span style="font-size:0.82rem;color:#f7b733;font-weight:700">' + n + '</span>' +
+    '<span onclick="removeTCustomPlayer(' + i + ')" style="cursor:pointer;color:#ff8080;font-size:0.72rem;margin-left:4px">✕</span>' +
+    '</div>'
+  ).join('');
+  document.getElementById('t-selected-count').textContent = '已选 ' + (tSelectedIds.size + tCustomPlayers.length) + ' 人';
+}
+
+window.addTournamentCustomPlayer = function() {
+  const inp = document.getElementById('t-custom-input');
+  const name = inp.value.trim();
+  if (!name) return;
+  if (tCustomPlayers.includes(name)) { showToast('该名字已存在！', 'error'); return; }
+  tCustomPlayers.push(name);
+  inp.value = '';
+  renderTCustomList();
+  document.getElementById('t-selected-count').textContent = '已选 ' + (tSelectedIds.size + tCustomPlayers.length) + ' 人';
+};
+
+window.removeTCustomPlayer = function(i) {
+  tCustomPlayers.splice(i, 1);
+  renderTCustomList();
+};
+
+window.tTogglePlayer = function(id) {
+  if (tSelectedIds.has(id)) tSelectedIds.delete(id);
+  else tSelectedIds.add(id);
+  renderTournamentPlayerSelect();
+};
+
+window.tSelectAll = function() {
+  players.forEach(p => tSelectedIds.add(p.id));
+  renderTournamentPlayerSelect();
+};
+
+window.tClearAll = function() {
+  tSelectedIds.clear();
+  tCustomPlayers = [];
+  renderTournamentPlayerSelect();
+};
+
+window.startTournament = function() {
+  const entrants = tGetAllEntrants();
+  if (entrants.length < 2) { showToast('至少需要 2 名选手！', 'error'); return; }
+  if (entrants.length > 32) { showToast('选手最多 32 人！', 'error'); return; }
+  tBracket = generateTournament(entrants);
+  document.getElementById('tournament-setup-card').style.display = 'none';
+  document.getElementById('tournament-bracket-area').style.display = 'block';
+  document.getElementById('champion-banner').style.display = 'none';
+  renderBracket();
+};
+
+window.reshuffleTournament = function() {
+  if (!tBracket) return;
+  if (!confirm('重新抽签将清空所有已填写的比赛结果，确定？')) return;
+  tBracket = generateTournament(tBracket.entrants);
+  document.getElementById('champion-banner').style.display = 'none';
+  renderBracket();
+  showToast('🔀 已重新抽签！');
+};
+
+window.resetTournament = function() {
+  if (!confirm('确定重置路人王赛程？')) return;
+  tBracket = null;
+  tSelectedIds.clear();
+  tCustomPlayers = [];
+  document.getElementById('tournament-setup-card').style.display = 'block';
+  document.getElementById('tournament-bracket-area').style.display = 'none';
+  document.getElementById('champion-banner').style.display = 'none';
+  renderTournamentPlayerSelect();
+};
+
+// 记录淘汰赛胜者
+window.recordWin = function(ri, mi, slot) {
+  if (!tBracket || tBracket.phase !== 'elim') return;
+  const match = tBracket.elimRounds[ri][mi];
+  const winner = match[slot];
+  if (!winner || match.winner) return;
+  match.winner = winner;
+  propagateElim(tBracket.elimRounds);
+  checkActivateRR();
+  checkPureElimChampion();
+  renderBracket();
+};
+
+// 记录循环赛胜者
+window.recordRRWin = function(mi, slot) {
+  if (!tBracket || tBracket.phase !== 'roundrobin') return;
+  const match = tBracket.rrMatches[mi];
+  const winner = match[slot];
+  if (!winner || match.winner) return;
+  match.winner = winner;
+
+  const allDone = tBracket.rrMatches.every(m => m.winner);
+  if (allDone) {
+    tBracket.phase = 'done';
+    const standings = calcRRStandings();
+    const champ = standings[0].player;
+    document.getElementById('champion-name').textContent = champ.name;
+    document.getElementById('champion-banner').style.display = 'block';
+    showToast('🏆 ' + champ.name + ' 荣获路人王！');
+  }
+  renderBracket();
+};
+
+function renderBracket() {
+  if (!tBracket) return;
+  const { elimRounds, needsRR, rrMatches, rrPlayers, phase } = tBracket;
+
+  const elimTotal = elimRounds.reduce((s, r) => s + r.filter(m => m.p2 !== null || m.p1 !== null).length - r.filter(m => !m.p2).length, 0);
+  const realElimMatches = elimRounds.reduce((s, r) => s + r.filter(m => m.p1 && m.p2).length, 0);
+  const doneElimMatches = elimRounds.reduce((s, r) => s + r.filter(m => m.winner && m.p2).length, 0);
+  const rrTotal = rrMatches.length;
+  const rrDone  = rrMatches.filter(m => m.winner).length;
+  const total = realElimMatches + rrTotal;
+  const done  = doneElimMatches + rrDone;
+
+  document.getElementById('t-stat-players').textContent  = tBracket.entrants.length;
+  document.getElementById('t-stat-rounds').textContent   = elimRounds.length + (needsRR ? '+循环' : '');
+  document.getElementById('t-stat-progress').textContent = done + '/' + total;
+
+  const roundNames = elimRounds.map((_, i) => {
+    if (!needsRR) {
+      if (i === elimRounds.length - 1) return '决赛';
+      if (i === elimRounds.length - 2 && elimRounds.length > 2) return '半决赛';
+    }
+    return '第 ' + (i + 1) + ' 轮';
+  });
+
+  const bracketEl = document.getElementById('tournament-bracket');
+
+  // 渲染淘汰赛轮次
+  const elimHtml = elimRounds.map((round, ri) => {
+    const matchesHtml = round.map((match, mi) => {
+      const isByeMatch = match.p1 && !match.p2;
+      const done = !!match.winner;
+
+      function pRow(p, slot) {
+        if (!p) return '<div class="match-player tbd"><span class="mp-name">TBD</span></div>';
+        const isW = done && match.winner && match.winner.id === p.id;
+        const isL = done && match.winner && match.winner.id !== p.id;
+        const cls = isW ? 'winner-highlight' : isL ? 'loser' : '';
+        const btn = (!done && match.p1 && match.p2)
+          ? '<button class="win-btn" onclick="recordWin(' + ri + ',' + mi + ',\'' + slot + '\')">胜出</button>' : '';
+        return '<div class="match-player ' + cls + '"><span class="mp-name">' + p.name + '</span>' + btn + '</div>';
+      }
+
+      const label = isByeMatch ? '轮空晋级' : '第' + (mi + 1) + '场';
+      return '<div class="bracket-match-wrapper"><div class="bracket-match' + (done ? ' finished' : '') + '">' +
+        '<div class="bracket-match-label">' + label + '</div>' +
+        pRow(match.p1, 'p1') +
+        (isByeMatch ? '<div class="match-player tbd"><span class="mp-name mp-bye">—轮空—</span></div>' : pRow(match.p2, 'p2')) +
+        '</div></div>';
+    }).join('');
+
+    return '<div class="bracket-round">' +
+      '<div class="bracket-round-title">' + roundNames[ri] + '</div>' +
+      '<div class="bracket-matches">' + matchesHtml + '</div>' +
+      '</div>';
+  }).join('');
+
+  // 渲染循环赛区域
+  let rrHtml = '';
+  if (phase === 'roundrobin' || phase === 'done') {
+    const standings = calcRRStandings();
+    const standingsHtml = standings.map((s, i) => {
+      const medal = ['🥇', '🥈', '🥉'][i] || (i + 1) + '.';
+      const isChamp = i === 0 && phase === 'done';
+      return '<div style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;margin-bottom:6px;' +
+        (isChamp ? 'background:rgba(247,183,51,0.15);border:1px solid rgba(247,183,51,0.35)' : 'background:rgba(255,255,255,0.04)') + '">' +
+        '<span style="font-size:1.1rem;min-width:28px">' + medal + '</span>' +
+        '<span style="font-weight:700;flex:1;color:' + (isChamp ? '#f7b733' : '#e0e0e0') + '">' + s.player.name + '</span>' +
+        '<span style="font-size:0.78rem;color:#888">' + s.wins + '胜 ' + s.losses + '负</span>' +
+        '</div>';
+    }).join('');
+
+    const matchList = rrMatches.map((m, mi) => {
+      const done = !!m.winner;
+      function rrRow(p, slot) {
+        const isW = done && m.winner && m.winner.id === p.id;
+        const isL = done && m.winner && m.winner.id !== p.id;
+        const cls = isW ? 'winner-highlight' : isL ? 'loser' : '';
+        const btn = !done ? '<button class="win-btn" onclick="recordRRWin(' + mi + ',\'' + slot + '\')">胜出</button>' : '';
+        return '<div class="match-player ' + cls + '"><span class="mp-name">' + p.name + '</span>' + btn + '</div>';
+      }
+      return '<div class="bracket-match-wrapper"><div class="bracket-match' + (done ? ' finished' : '') + '">' +
+        '<div class="bracket-match-label">第' + (mi + 1) + '场</div>' +
+        rrRow(m.p1, 'p1') + rrRow(m.p2, 'p2') +
+        '</div></div>';
+    }).join('');
+
+    rrHtml = '<div class="bracket-round" style="min-width:200px">' +
+      '<div class="bracket-round-title">循环赛（' + rrDone + '/' + rrTotal + '）</div>' +
+      '<div class="bracket-matches">' + matchList + '</div>' +
+      '</div>' +
+      '<div class="bracket-round" style="min-width:180px">' +
+      '<div class="bracket-round-title">积分榜</div>' +
+      '<div style="padding:0 4px">' + standingsHtml + '</div>' +
+      '</div>';
+  }
+
+  bracketEl.innerHTML = elimHtml + rrHtml;
+}
+
 // ════════════════════════════════════════════════════════════
 const STAT_KEYS   = ['shoot','run','rebound','drive'];
 const STAT_LABELS = { shoot:'投射', run:'跑动', rebound:'篮板', drive:'突破' };
